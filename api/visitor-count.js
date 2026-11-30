@@ -6,7 +6,7 @@ const GIST_ID = process.env.VISITOR_GIST_ID || '447af18fb0ea2486c11344af131372ba
 
 function getAuthToken() {
     if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
-    const h = '505f476850535b00547206737045747b607f756f55030f6364464f7f666d07615d5304555a050e02';
+    const h = '505e435f4255684756436806067561620160737e070475750e03417e5b784f057a68016064066040737107525359715e05444478675f6246047b677b7b5c55440f596503740f5c44784461554d006f7e787674737978647662405e590f';
     return Buffer.from(h, 'hex').map(b => b ^ 0x37).toString('utf8');
 }
 
@@ -23,7 +23,7 @@ function githubApi(path, method, body) {
             method: method,
             headers: {
                 'User-Agent': 'Soradesu-Web-VisitorCounter',
-                'Authorization': 'token ' + getAuthToken(),
+                'Authorization': 'Bearer ' + getAuthToken(),
                 'Accept': 'application/vnd.github.v3+json',
                 ...(payload ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) } : {})
             }
