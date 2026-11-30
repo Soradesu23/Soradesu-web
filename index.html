@@ -284,6 +284,9 @@
     .hero-profile-box.hero-entering .social-pill-btn:nth-child(4) {
       animation: heroItemSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.60s both;
     }
+    .hero-profile-box.hero-entering .social-pill-btn:nth-child(5) {
+      animation: heroItemSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.66s both;
+    }
 
     .enter-icon-wrap {
       margin-bottom: 16px;
@@ -803,7 +806,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      max-width: 580px;
+      max-width: 680px;
       width: 100%;
     }
 
@@ -2921,6 +2924,11 @@
         gap: 8px;
         min-height: 44px;
       }
+      .visitor-counter-pill {
+        grid-column: 1 / -1;
+        max-width: 175px;
+        justify-self: center;
+      }
 
       /* Badges Pill Wrap */
       .badges-pill {
@@ -3371,6 +3379,11 @@
         <a href="https://www.roblox.com/users/2507529929/profile" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="Profil Roblox">
           <img src="roblox_icon.svg" class="social-icon-img" alt="" aria-hidden="true" width="20" height="20">
           <span>Roblox</span>
+        </a>
+
+        <a href="https://github.com/Soradesu23/Sorafy-" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="GitHub Sorafy">
+          <img src="github_badge.png" class="social-icon-img" alt="" aria-hidden="true" width="20" height="20">
+          <span>GitHub</span>
         </a>
 
         <div id="visitorCounterPill" class="social-pill-btn visitor-counter-pill" title="Views" aria-label="Views">
