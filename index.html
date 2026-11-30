@@ -1363,6 +1363,15 @@
       object-fit: cover;
     }
 
+    .widget-avatar-decor {
+      position: absolute;
+      inset: -13%;
+      width: 126%;
+      height: 126%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
     /* Authentic Discord Presence Shapes (Online / Idle / DND / Offline) */
     .widget-presence-dot {
       position: absolute;
@@ -3337,7 +3346,7 @@
         </div>
 
         <img id="userAvatar" class="hero-avatar-img" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar Soradesu" width="98" height="98">
-        <img src="avatar_decoration.png" class="hero-avatar-decor" alt="" aria-hidden="true" width="125" height="125">
+        <img id="userAvatarDecor" src="avatar_decoration.png" class="hero-avatar-decor" alt="" aria-hidden="true" width="125" height="125">
         <span id="discordStatusIndicator" class="hero-presence-dot" data-status="offline" title="Status: Offline" aria-label="Status: Offline"></span>
       </div>
 
@@ -3426,6 +3435,7 @@
           <div class="widget-left">
             <div class="widget-avatar-box">
               <img id="widgetAvatar" class="widget-avatar-img" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" width="48" height="48">
+              <img id="widgetAvatarDecor" src="avatar_decoration.png" class="widget-avatar-decor" alt="" aria-hidden="true" width="60" height="60">
               <span id="widgetStatusDot" class="widget-presence-dot" data-status="offline" title="Status: Offline" aria-label="Status: Offline"></span>
             </div>
             <div class="widget-details">
@@ -4333,6 +4343,9 @@
         }
       }
 
+      var userAvatarDecor = document.getElementById('userAvatarDecor');
+      var widgetAvatarDecor = document.getElementById('widgetAvatarDecor');
+
       function renderLanyard(d) {
         if (!d) return;
 
@@ -4349,6 +4362,21 @@
             if (userAvatar) userAvatar.src = avatarUrl;
             if (widgetAvatar) widgetAvatar.src = avatarUrl;
           }
+          var decorData = d.discord_user.avatar_decoration_data;
+          if (decorData && decorData.asset) {
+            var decorUrl = 'https://cdn.discordapp.com/avatar-decoration-presets/' + decorData.asset + '.png?size=240&passthrough=true';
+            if (userAvatarDecor) {
+              userAvatarDecor.src = decorUrl;
+              userAvatarDecor.style.display = 'block';
+            }
+            if (widgetAvatarDecor) {
+              widgetAvatarDecor.src = decorUrl;
+              widgetAvatarDecor.style.display = 'block';
+            }
+          } else {
+            if (userAvatarDecor) userAvatarDecor.style.display = 'none';
+            if (widgetAvatarDecor) widgetAvatarDecor.style.display = 'none';
+          }
           if (d.discord_user.global_name) {
             if (displayNameText) {
               displayNameText.textContent = d.discord_user.global_name;
@@ -4362,8 +4390,9 @@
               widgetName.textContent = d.discord_user.username;
             }
           }
-          if (d.discord_user.clan && clanTag && d.discord_user.clan.tag) {
-            clanTag.textContent = d.discord_user.clan.tag;
+          var guildTagObj = d.discord_user.clan || d.discord_user.primary_guild;
+          if (guildTagObj && clanTag && guildTagObj.tag) {
+            clanTag.textContent = guildTagObj.tag;
             clanTag.style.display = 'inline-block';
           }
         }
