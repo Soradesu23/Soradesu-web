@@ -164,6 +164,22 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
+    // Live GitHub Sorafy APK Release Auto-Sync Proxy
+    if (reqUrl === '/api/github-sorafy') {
+        const sorafyHandler = require('./api/github-sorafy.js');
+        const mockRes = {
+            setHeader: (k, v) => res.setHeader(k, v),
+            status: (code) => ({
+                json: (obj) => {
+                    res.writeHead(code, { 'Content-Type': 'application/json' });
+                    res.end(JSON.stringify(obj));
+                }
+            })
+        };
+        await sorafyHandler(req, mockRes);
+        return;
+    }
+
     // Live Security Breach Discord Logger
     if (reqUrl === '/api/report-breach' && req.method === 'POST') {
         let body = '';

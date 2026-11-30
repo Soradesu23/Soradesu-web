@@ -24,3 +24,8 @@
   from = "/api/steam-profile"
   to = "/.netlify/functions/steam-profile"
   status = 200
+
+[[redirects]]
+  from = "/api/github-sorafy"
+  to = "/.netlify/functions/github-sorafy"
+  status = 200

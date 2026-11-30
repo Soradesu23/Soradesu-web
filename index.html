@@ -1652,6 +1652,34 @@
       display: none !important;
     }
 
+    .sorafy-repo-link {
+      color: #7dd3fc !important;
+      border-color: rgba(56, 189, 248, 0.35) !important;
+      background: rgba(56, 189, 248, 0.12) !important;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sorafy-repo-link:hover {
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+      background: rgba(56, 189, 248, 0.25) !important;
+    }
+
+    .sorafy-holo-disc {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      padding: 14px;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.95) 35%, rgba(56, 189, 248, 0.22) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 24px rgba(56, 189, 248, 0.4);
+      animation: charGentleBob 4.5s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
     .roblox-brand-icon {
       width: 18px;
       height: 18px;
@@ -2958,15 +2986,31 @@
 
       /* Roblox Mobile Compact Details */
       .roblox-banner-bar {
-        padding: 7px 12px;
+        padding: 7px 10px;
+        gap: 6px;
       }
       .roblox-verified-chip {
         display: none;
       }
+      .showcase-tabs {
+        gap: 3px;
+        padding: 2px;
+      }
+      .showcase-tab-btn {
+        padding: 4px 7px;
+        font-size: 9.5px;
+        gap: 4px;
+        letter-spacing: 0.04em;
+      }
+      .showcase-tab-btn .roblox-brand-icon {
+        width: 13px;
+        height: 13px;
+      }
       .roblox-view-btn {
-        font-size: 11px;
-        min-height: 32px;
-        padding: 0 10px;
+        font-size: 10.5px;
+        min-height: 30px;
+        padding: 0 9px;
+        white-space: nowrap;
       }
       .roblox-main-body {
         grid-template-columns: 1.32fr 0.68fr;
@@ -2982,6 +3026,19 @@
       }
       .roblox-character-figure {
         height: 118px;
+      }
+      .sorafy-holo-disc {
+        width: 84px;
+        height: 84px;
+        padding: 11px;
+      }
+      .roblox-stat-badge {
+        padding: 2px 6px;
+        font-size: 9.5px;
+      }
+      .roblox-mini-tag {
+        padding: 2px 6px;
+        font-size: 9.5px;
       }
       .roblox-pod-pedestal {
         width: 92px;
@@ -3493,11 +3550,15 @@
                 <img src="steam_badge.png" class="roblox-brand-icon" alt="" aria-hidden="true" width="16" height="16">
                 <span>STEAM</span>
               </button>
+              <button type="button" id="tabSorafyBtn" class="showcase-tab-btn" role="tab" aria-selected="false">
+                <img src="github_badge.png" class="roblox-brand-icon" alt="" aria-hidden="true" width="16" height="16">
+                <span>GITHUB</span>
+              </button>
             </div>
             <span id="showcaseVerifiedChip" class="roblox-verified-chip">VERIFIED PROFILE</span>
           </div>
           <a id="showcaseViewLink" href="https://www.roblox.com/users/2507529929/profile" target="_blank" rel="noopener noreferrer" class="roblox-view-btn" aria-label="Buka Profil">
-            <span>View Profile</span>
+            <span id="showcaseViewLabel">View Profile</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
               <polyline points="15 3 21 3 21 9"></polyline>
@@ -3604,6 +3665,57 @@
               <div class="roblox-pod-pedestal" aria-hidden="true"></div>
               <img id="steamHoloImg" src="https://avatars.akamai.steamstatic.com/1d538bbc61ce6796bc1e24f4e852a9d05f597c5d_full.jpg" alt="Steam Hologram Avatar" class="steam-holo-avatar" width="112" height="112">
               <span class="char-mode-chip">STEAM ID</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 3: GitHub Sorafy YT Music APK Showcase -->
+        <div id="sorafyPaneBody" class="roblox-main-body showcase-pane-hidden">
+          <div class="roblox-info-pane">
+            <div class="roblox-avatar-heading">
+              <div class="roblox-headshot-box">
+                <img src="github_badge.png" alt="Sorafy GitHub APK" class="roblox-headshot-img" width="52" height="52">
+                <span class="roblox-online-indicator" title="Latest Release Live"></span>
+              </div>
+              <div class="roblox-identity">
+                <h3 id="sorafyAppTitle" class="roblox-display-title">Sorafy Music APK</h3>
+                <span class="roblox-username-sub">Soradesu23/Sorafy-</span>
+              </div>
+            </div>
+
+            <p class="roblox-bio-quote">
+              &ldquo;YT music player APK with background play, queue, synced lyrics &amp; offline cache.&rdquo;
+            </p>
+
+            <div class="roblox-stats-strip">
+              <div class="roblox-stat-badge">
+                <span id="sorafyVersionVal" class="roblox-stat-num">v0.1.14</span>
+                <span class="roblox-stat-label">Ver</span>
+              </div>
+              <div class="roblox-stat-badge">
+                <span id="sorafySizeVal" class="roblox-stat-num">48.1 MB</span>
+                <span class="roblox-stat-label">APK</span>
+              </div>
+              <div class="roblox-stat-badge">
+                <span id="sorafyDownloadsVal" class="roblox-stat-num">7</span>
+                <span class="roblox-stat-label">DL</span>
+              </div>
+            </div>
+
+            <div class="roblox-tags-strip">
+              <span class="roblox-mini-tag">YT Stream</span>
+              <span class="roblox-mini-tag">BG Play</span>
+              <span class="roblox-mini-tag">Lyrics</span>
+              <a id="sorafyRepoLink" href="https://github.com/Soradesu23/Sorafy-" target="_blank" rel="noopener noreferrer" class="roblox-mini-tag sorafy-repo-link">Repo &nearr;</a>
+            </div>
+          </div>
+
+          <div class="roblox-char-showcase">
+            <div id="sorafyCharStage" class="roblox-char-stage" title="Klik untuk boost hologram Sorafy" role="button" tabindex="0">
+              <div class="roblox-pod-glow" aria-hidden="true"></div>
+              <div class="roblox-pod-pedestal" aria-hidden="true"></div>
+              <img src="github_badge.png" alt="Sorafy APK Hologram" class="sorafy-holo-disc" width="108" height="108">
+              <span id="sorafyModeChip" class="char-mode-chip">ANDROID APK</span>
             </div>
           </div>
         </div>
@@ -4716,10 +4828,20 @@
 
         var tabRobloxBtn = document.getElementById('tabRobloxBtn');
         var tabSteamBtn = document.getElementById('tabSteamBtn');
+        var tabSorafyBtn = document.getElementById('tabSorafyBtn');
         var robloxPaneBody = document.getElementById('robloxPaneBody');
         var steamPaneBody = document.getElementById('steamPaneBody');
+        var sorafyPaneBody = document.getElementById('sorafyPaneBody');
         var showcaseViewLink = document.getElementById('showcaseViewLink');
+        var showcaseViewLabel = document.getElementById('showcaseViewLabel');
         var showcaseVerifiedChip = document.getElementById('showcaseVerifiedChip');
+
+        var sorafyVersionVal = document.getElementById('sorafyVersionVal');
+        var sorafySizeVal = document.getElementById('sorafySizeVal');
+        var sorafyDownloadsVal = document.getElementById('sorafyDownloadsVal');
+        var sorafyRepoLink = document.getElementById('sorafyRepoLink');
+        var sorafyCharStage = document.getElementById('sorafyCharStage');
+        var sorafyLatestApkUrl = 'https://github.com/Soradesu23/Sorafy-/releases/download/v0.1.14/sorafy-v0.1.14-release.apk';
 
         var steamHeadshotImg = document.getElementById('steamHeadshotImg');
         var steamHoloImg = document.getElementById('steamHoloImg');
@@ -4737,7 +4859,7 @@
         var liveHeadshotUrl = 'roblox_avatar_headshot.png';
         var isHeadshotMode = false;
 
-        // #2 & #3 Platform Switcher (Roblox <-> Steam) with Smooth Morph Transition
+        // #2 & #3 Platform Switcher (Roblox <-> Steam <-> GitHub Sorafy APK)
         function triggerPaneMorph(el) {
           if (!el) return;
           el.classList.remove('pane-morph-in');
@@ -4745,29 +4867,39 @@
           el.classList.add('pane-morph-in');
         }
 
-        if (tabRobloxBtn && tabSteamBtn && robloxPaneBody && steamPaneBody) {
-          tabRobloxBtn.addEventListener('click', function () {
-            tabRobloxBtn.classList.add('is-active');
-            tabRobloxBtn.setAttribute('aria-selected', 'true');
-            tabSteamBtn.classList.remove('is-active');
-            tabSteamBtn.setAttribute('aria-selected', 'false');
-            robloxPaneBody.classList.remove('showcase-pane-hidden');
-            steamPaneBody.classList.add('showcase-pane-hidden');
-            triggerPaneMorph(robloxPaneBody);
-            if (showcaseViewLink) showcaseViewLink.href = 'https://www.roblox.com/users/2507529929/profile';
-            if (showcaseVerifiedChip) showcaseVerifiedChip.textContent = 'VERIFIED PROFILE';
+        function setActiveShowcaseTab(mode) {
+          var tabs = [
+            { btn: tabRobloxBtn, pane: robloxPaneBody, key: 'roblox', href: 'https://www.roblox.com/users/2507529929/profile', label: 'View Profile', chip: 'VERIFIED PROFILE' },
+            { btn: tabSteamBtn, pane: steamPaneBody, key: 'steam', href: 'https://steamcommunity.com/id/soradesu23/', label: 'View Profile', chip: 'VAC CLEAN' },
+            { btn: tabSorafyBtn, pane: sorafyPaneBody, key: 'sorafy', href: sorafyLatestApkUrl, label: 'Download APK', chip: 'YT MUSIC APK' }
+          ];
+          tabs.forEach(function (t) {
+            if (!t.btn || !t.pane) return;
+            var isMatch = t.key === mode;
+            t.btn.classList.toggle('is-active', isMatch);
+            t.btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            t.pane.classList.toggle('showcase-pane-hidden', !isMatch);
+            if (isMatch) {
+              triggerPaneMorph(t.pane);
+              if (showcaseViewLink) showcaseViewLink.href = t.href;
+              if (showcaseViewLabel) showcaseViewLabel.textContent = t.label;
+              if (showcaseVerifiedChip) showcaseVerifiedChip.textContent = t.chip;
+            }
           });
+        }
 
-          tabSteamBtn.addEventListener('click', function () {
-            tabSteamBtn.classList.add('is-active');
-            tabSteamBtn.setAttribute('aria-selected', 'true');
-            tabRobloxBtn.classList.remove('is-active');
-            tabRobloxBtn.setAttribute('aria-selected', 'false');
-            steamPaneBody.classList.remove('showcase-pane-hidden');
-            robloxPaneBody.classList.add('showcase-pane-hidden');
-            triggerPaneMorph(steamPaneBody);
-            if (showcaseViewLink) showcaseViewLink.href = 'https://steamcommunity.com/id/soradesu23/';
-            if (showcaseVerifiedChip) showcaseVerifiedChip.textContent = 'VAC CLEAN';
+        if (tabRobloxBtn) tabRobloxBtn.addEventListener('click', function () { setActiveShowcaseTab('roblox'); });
+        if (tabSteamBtn) tabSteamBtn.addEventListener('click', function () { setActiveShowcaseTab('steam'); });
+        if (tabSorafyBtn) tabSorafyBtn.addEventListener('click', function () { setActiveShowcaseTab('sorafy'); });
+
+        if (sorafyCharStage) {
+          sorafyCharStage.addEventListener('click', function () {
+            sorafyCharStage.classList.remove('is-boosted');
+            void sorafyCharStage.offsetWidth;
+            sorafyCharStage.classList.add('is-boosted');
+            setTimeout(function () {
+              sorafyCharStage.classList.remove('is-boosted');
+            }, 720);
           });
         }
 
@@ -4908,6 +5040,26 @@
                 steamOnlineDot.style.boxShadow = '0 0 8px #38bdf8';
               }
             }
+          })
+          .catch(function () {});
+
+        // Fetch Live GitHub Sorafy Release & APK Metadata
+        fetch('/api/github-sorafy')
+          .then(function (r) { return r.json(); })
+          .then(function (gh) {
+            if (!gh) return;
+            if (gh.tag && sorafyVersionVal) sorafyVersionVal.textContent = gh.tag;
+            if (gh.sizeMb && sorafySizeVal) sorafySizeVal.textContent = gh.sizeMb;
+            if (typeof gh.downloads === 'number' && sorafyDownloadsVal) {
+              sorafyDownloadsVal.textContent = gh.downloads.toLocaleString('id-ID');
+            }
+            if (gh.downloadUrl) {
+              sorafyLatestApkUrl = gh.downloadUrl;
+              if (tabSorafyBtn && tabSorafyBtn.classList.contains('is-active') && showcaseViewLink) {
+                showcaseViewLink.href = sorafyLatestApkUrl;
+              }
+            }
+            if (gh.repoUrl && sorafyRepoLink) sorafyRepoLink.href = gh.repoUrl;
           })
           .catch(function () {});
       })();
